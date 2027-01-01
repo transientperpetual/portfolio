@@ -47,6 +47,8 @@ This is a single Next.js 15 App Router application with React 19 and Tailwind CS
 
 Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` for application changes. The Node tests in `tests/projects.test.mjs` cover the reader. [CI](.github/workflows/nextjs.yml) also checks production metadata with a fixture and does not deploy.
 
+Use a pull request for main. Keep the [check names and branch rules](.github/rulesets/README.md) in sync. After a fresh production build, run `npm run test:preview` for the Chrome suite against a local fixture.
+
 Choose additional checks by feature. Each linked report includes setup or commands.
 
 - **Homepage UI** — [grid](docs/phase-2-1/README.md), [Tech Stack](docs/phase-2-3/README.md), [keyboard and motion](docs/phase-2-5/README.md). Check narrow phones and tablet breakpoints.

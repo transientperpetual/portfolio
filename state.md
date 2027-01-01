@@ -1,14 +1,14 @@
 # Portfolio handoff
 
-Updated 2027-01-01. Production and main are at `7100230` after Phase 6.1–6.2. The deployed checks passed for all four articles, responsive layouts, fallback previews and repeat-visit caching. See [AGENTS.md](AGENTS.md) before editing.
+Updated 2027-01-01. Production and main are at `5330803` after Phases 7 and 8. All four articles returned cache hits and 39 images decoded. Speed Insights remains opt-in. See [AGENTS.md](AGENTS.md) before editing.
 
 ## In progress
 
-Branch `perf/article-rendering-and-web-vitals` implements [Phase 7](docs/phase-7/README.md) and [Phase 8](docs/phase-8/README.md). Local checks cover ISR cache hits, image sizing, stable URLs, transient error recovery, SEO, article navigation, layout and motion. Speed Insights is opt-in. The [hosted comparison](docs/phase-8/README.md#hosted-comparison) covers production and preview before the footer fix. All four articles returned Vercel cache hits. All 39 images decoded.
+Branch `ci/required-preview-checks` adds a local Chrome preview and a same-repository Vercel smoke test to GitHub Actions. The hosted test needs the automation secret described in the owner setup guide. The [main branch ruleset](.github/rulesets/README.md) needs separate activation in GitHub. Check live rules before relying on enforcement.
 
 ## Planned work
 
-Recheck homepage LCP under comparable hosting conditions. The protected preview was slower to serve the homepage. Check article CLS after release. Keep production unchanged until approved. After Phases 7 and 8, revisit HDR size (6.3) and GLB geometry (6.4). Preserve the current assets for visual comparisons.
+After PR checks, revisit HDR size (6.3) and GLB geometry (6.4). Preserve the current assets for visual comparisons.
 
 ## Baseline to preserve
 

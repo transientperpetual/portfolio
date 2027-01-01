@@ -19,6 +19,7 @@ const { chromium } = require("playwright-core");
     const motion = page.getByRole("button", { name: "Animated 3D previews" });
     const live = page.locator("canvas");
     await stills.nth(3).waitFor();
+    await page.locator('button[aria-label="Animated 3D previews"][aria-pressed="false"]').waitFor();
     await page.keyboard.press("Tab");
     assert.equal(await page.locator(":focus").innerText(), "Skip to portfolio");
     await page.keyboard.press("Enter");

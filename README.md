@@ -20,7 +20,7 @@ Keep the projects database limited to public material. The reader looks up every
 
 Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Stop the dev server before building in the same checkout because both use `.next`. Run `npm start` to serve the build.
 
-The [workflow](.github/workflows/nextjs.yml) runs these checks and tests metadata against local fixtures. It does not publish a site. The browser checks for [3D previews](docs/phase-1-5/README.md), [articles](docs/phase-2-4/README.md) and [keyboard and motion preferences](docs/phase-2-5/README.md) can be run separately with Chrome and playwright-core.
+The [workflow](.github/workflows/nextjs.yml) runs these checks and tests metadata against local fixtures. The [PR checks guide](.github/rulesets/README.md) covers enforcement and the automated Chrome preview suite. It does not publish a site. The browser checks for [3D previews](docs/phase-1-5/README.md), [articles](docs/phase-2-4/README.md) and [keyboard and motion preferences](docs/phase-2-5/README.md) can be run separately with Chrome and playwright-core.
 
 ## Hosting
 

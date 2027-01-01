@@ -5,6 +5,7 @@ const { join, dirname } = require("node:path");
 const assert = require("node:assert/strict");
 
 const base = process.argv[2] || "http://localhost:3000";
+const articlePath = process.argv[3] || "/work/engineering-a-safer-crash-guard";
 const vitals = readFileSync(join(dirname(require.resolve("web-vitals")), "web-vitals.iife.js"), "utf8");
 
 async function measure(browser, mobile, article) {
@@ -20,7 +21,7 @@ async function measure(browser, mobile, article) {
           window.metrics[name] = Number(metric.value.toFixed(3));
         }, {reportAllChanges: true});
       }` });
-    await page.goto(new URL(article ? "/work/engineering-a-safer-crash-guard" : "/", base).href,
+    await page.goto(new URL(article ? articlePath : "/", base).href,
       { waitUntil: "domcontentloaded" });
     await page.locator(article ? "article h1" : 'ul[aria-label="Projects"]').waitFor();
     await page.waitForFunction(() => window.metrics.LCP !== undefined);
@@ -36,6 +37,9 @@ async function measure(browser, mobile, article) {
     const metrics = await page.evaluate(() => window.metrics);
     for (const key of ["LCP", "CLS", "INP"]) assert(Number.isFinite(metrics[key]), key);
     console.log(JSON.stringify({ device: mobile ? "phone" : "desktop", page: article ? "article" : "home", ...metrics }));
+    if (process.env.GITHUB_ACTIONS) {
+      assert(metrics.CLS <= 0.1, `Unexpected layout shift: ${metrics.CLS}`);
+    }
   } finally {
     await page.close();
   }

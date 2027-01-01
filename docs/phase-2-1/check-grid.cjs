@@ -31,6 +31,7 @@ async function check(browser, fallback) {
   if (fallback) await media.evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
 
   for (const width of widths) {
+    if (process.env.GITHUB_ACTIONS) console.log(fallback ? "Still" : "WebGL", width);
     await page.setViewportSize({ width, height: 900 });
     // Fiber updates the canvas on the next resize observation.
     await page.waitForFunction(() => {
@@ -40,7 +41,7 @@ async function check(browser, fallback) {
         const cardWidth = el.closest("li").getBoundingClientRect().width;
         return width > 0 && Math.abs(width - cardWidth) < 1 && Math.abs(width * 0.75 - height) < 1;
       });
-    }, null, { timeout: 3000 });
+    }, null, { polling: 100, timeout: process.env.GITHUB_ACTIONS ? 30000 : 3000 });
 
     const result = await grid.evaluate((list) => {
       const rect = (element) => element.getBoundingClientRect().toJSON();

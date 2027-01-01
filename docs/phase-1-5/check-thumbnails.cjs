@@ -5,6 +5,8 @@ const url = process.argv[2] || "http://localhost:3000/";
 
 async function check(browser, scenario, expectedLive, blocked) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  // The standard Linux runner renders all four scenes in software.
+  if (process.env.GITHUB_ACTIONS) page.setDefaultTimeout(90000);
   const errors = [];
   const requests = [];
   page.on("pageerror", (error) => errors.push(error.message));
